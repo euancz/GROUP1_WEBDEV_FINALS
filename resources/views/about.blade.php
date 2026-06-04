@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Group 1 - About</title>
-  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&family=Archivo+Black&family=Orbitron:wght@700&display=swap" rel="stylesheet"/>
   <style>
     :root {
       --bg-dark: #050f1a;
@@ -15,6 +15,9 @@
       --text-white: #e8f4f0;
       --text-muted: #6b8f80;
       --dot-color: rgba(0, 229, 160, 0.18);
+      --modal-bg: #0a1e2e;
+      --input-bg: #0d2336;
+      --border: rgba(0, 229, 160, 0.3);
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,7 +27,7 @@
     body {
       background-color: var(--bg-dark);
       color: var(--text-white);
-      font-family: 'Rajdhani', sans-serif;
+      font-family: 'Inter', sans-serif;
       min-height: 100vh;
       overflow-x: hidden;
       position: relative;
@@ -71,7 +74,7 @@
     }
 
     .nav-links a {
-      font-family: 'Rajdhani', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 1rem;
       font-weight: 600;
       color: var(--text-white);
@@ -91,7 +94,7 @@
     .btn-login {
       background: var(--teal);
       color: #050f1a;
-      font-family: 'Rajdhani', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 0.95rem;
       font-weight: 700;
       letter-spacing: 1px;
@@ -135,27 +138,30 @@
     .about-text { flex: 1 1 60%; max-width: 640px; }
 
     .about-text h1 {
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 700;
-      font-size: 2.8rem;
+      font-family: 'Archivo Black', sans-serif;
+      font-weight: 1000;
+      font-size: 70px;
       line-height: 1.1;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       letter-spacing: 1px;
     }
 
     .about-text h1 span { color: var(--teal); }
 
     .about-text h2 {
-      font-family: 'Share Tech Mono', monospace;
-      font-weight: 400;
-      font-size: 1rem;
+      
+      font-family: 'Archivo Black', sans-serif;
+      font-weight: 1000;
+      font-size: 50px;
       letter-spacing: 2px;
       margin-bottom: 16px;
-      color: var(--text-muted);
+      color: white;
       text-transform: uppercase;
     }
 
     .about-text p {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
       font-size: 1rem;
       line-height: 1.9;
       color: #a8c9be;
@@ -188,6 +194,15 @@
       border: 4px solid var(--teal);
       background-color: #ffffff;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .profile-img-box img,
+    .second-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .lower {
@@ -208,19 +223,19 @@
     .skills-hobbies { flex: 1; }
 
     .section-title {
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 700;
-      font-size: 1.3rem;
+      font-family: 'Archivo Black', sans-serif;
+      font-weight: 1000;
+      font-size: 30px;
       letter-spacing: 2px;
       text-align: center;
-      margin-bottom: 16px;
+      margin-bottom: 10px;
       color: var(--text-white);
       text-transform: uppercase;
     }
 
     .section-underline {
-      width: 100px;
-      height: 4px;
+      width: 300px;
+      height: 3px;
       background: var(--teal);
       margin: 0 auto 18px;
       border-radius: 2px;
@@ -297,6 +312,7 @@
       stroke: var(--teal);
     }
 
+    .icon-figma   { background: #1e1e1e; border-radius: 6px; padding: 3px; }
     .icon-java    { background: #e76f00; border-radius: 6px; padding: 3px; }
     .icon-html    { background: #e34c26; border-radius: 6px; padding: 3px; }
     .icon-css     { background: #264de4; border-radius: 6px; padding: 3px; }
@@ -334,6 +350,171 @@
         margin: 0 24px;
       }
     }
+    /* MODAL OVERLAY */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 10, 20, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal {
+      background: var(--modal-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 48px 44px 40px;
+      width: 100%;
+      max-width: 460px;
+      position: relative;
+      box-shadow: 0 0 60px rgba(0, 229, 160, 0.1), 0 24px 60px rgba(0,0,0,0.5);
+      animation: modalIn 0.25s ease;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(-18px) scale(0.97); }
+      to   { opacity: 1; transform: translateY(0)    scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px; right: 18px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover { color: var(--teal); }
+
+    .modal h2 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--text-white);
+      text-align: center;
+      margin-bottom: 32px;
+      letter-spacing: 1px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: #7ab0a0;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid rgba(0, 229, 160, 0.2);
+      border-radius: 6px;
+      padding: 14px 16px;
+      color: var(--text-white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group select {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid rgba(0, 229, 160, 0.2);
+      border-radius: 6px;
+      padding: 14px 16px;
+      color: var(--text-white);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .form-group input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(0, 229, 160, 0.1);
+    }
+
+    .form-group input::placeholder { color: var(--text-muted); }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--teal);
+      color: #071812;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      padding: 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-submit:hover { background: var(--teal-dark); transform: translateY(-1px); }
+
+    .forgot-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .forgot-link:hover { color: var(--teal); }
+
+    .modal::before, .modal::after {
+      content: '';
+      position: absolute;
+      width: 60px; height: 60px;
+      border-color: var(--teal);
+      border-style: solid;
+      opacity: 0.5;
+    }
+
+    .modal::before {
+      top: -1px; left: -1px;
+      border-width: 2px 0 0 2px;
+      border-radius: 12px 0 0 0;
+    }
+
+    .modal::after {
+      bottom: -1px; right: -1px;
+      border-width: 0 2px 2px 0;
+      border-radius: 0 0 12px 0;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 48px;
+      padding: 20px 80px 40px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      text-align: center;
+    }
+
   </style>
 </head>
 <body>
@@ -345,49 +526,65 @@
       <li><a href="{{ route('welcome') }}">Home</a></li>
       <li><a href="{{ route('about') }}" class="active">About</a></li>
       <li><a href="{{ route('project') }}">Projects</a></li>
-      <li><a href="{{ route('contact') }}">Contact</a></li>
-      <li><button class="btn-login">Login</button></li>
+      <li><a href="{{ route('welcome') }}#contact">Contact</a></li>
+      <li><button class="btn-login" onclick="openModal()">Login</button></li>
     </ul>
   </nav>
 
   @php
     $members = [
         'arcie' => [
-            'headline' => 'JOHN ARCIE B. ABACIAL',
+            'headline' => ' ARCIE!',
             'title' => 'BSIT STUDENT',
-            'bio' => 'I am John Arcie B. Abacial, a BSIT student at Mabalacat City College. I enjoy building web interfaces, learning new programming languages, and solving real-world problems with clean design and efficient code.',
+            'bio' => "I'm John Arcie Abacial, Student of Mabalacat City College Taking the course of Bachelor of Science in Information Technology.",
             'email' => 'arcie@mcc.edu.ph',
-            'phone' => '+63 9XXXXXXXXX',
+            'phone' => '+63 9174823651',
             'school' => 'Mabalacat City College',
+            'images' => [
+                'images/members/John Arcie B. Abacial/IMG_2731.jpg',
+                'images/members/John Arcie B. Abacial/710756426_2081464612807050_7431442661231744744_n.jpg',
+            ],
             'skills' => [
                 ['label' => 'Java', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg', 'class' => 'icon-java'],
                 ['label' => 'HTML 5', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', 'class' => 'icon-html'],
                 ['label' => 'CSS', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', 'class' => 'icon-css'],
-                ['label' => 'JavaScript', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', 'class' => 'icon-js'],
-            ],
-            'hobbies' => ['Gaming', 'Tech Meetups'],
-        ],
-        'jhian' => [
-            'headline' => 'JHIAN AMBERT S. CUNANAN',
-            'title' => 'BSIT STUDENT',
-            'bio' => 'I am Jhian Ambert S. Cunanan, a BSIT student at Mabalacat City College. I love exploring software development, digital art, and how creativity can shape user experiences online.',
-            'email' => 'jhian@mcc.edu.ph',
-            'phone' => '+63 9XXXXXXXXX',
-            'school' => 'Mabalacat City College',
-            'skills' => [
-                ['label' => 'HTML 5', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', 'class' => 'icon-html'],
-                ['label' => 'CSS', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', 'class' => 'icon-css'],
+                ['label' => 'PHP', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg', 'class' => 'icon-php'],
                 ['label' => 'Python', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', 'class' => 'icon-python'],
             ],
-            'hobbies' => ['Drawing', 'Music'],
+            'hobbies' => ['Gym', 'Basketball'],
+        ],
+        'jhian' => [
+            'headline' => ' JHIAN!',
+            'title' => 'BSIT STUDENT',
+            'bio' => 'I am Cunanan Jhian Ambert S., I am currently 19 years old and a student in Mabalacat City College taking the course of Science in Information Technology.',
+            'email' => 'jhian@mcc.edu.ph',
+            'phone' => '+63 9362748190',
+            'school' => 'Mabalacat City College',
+            'images' => [
+                'images/members/Jhian Ambert S. Cunanan/54a51ce6-f2cb-4035-b2f4-f407543dbdec.jfif',
+                'images/members/Jhian Ambert S. Cunanan/9de7d1cb-d350-435a-a970-a5dd7f9d65a7.jfif',
+            ],
+            'skills' => [
+                ['label' => 'Java', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg', 'class' => 'icon-java'],
+                ['label' => 'Python', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', 'class' => 'icon-python'],
+                ['label' => 'HTML 5', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', 'class' => 'icon-html'],
+                ['label' => 'CSS', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', 'class' => 'icon-css'],
+                ['label' => 'PHP', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg', 'class' => 'icon-php'],
+                ['label' => 'MySQL', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg', 'class' => 'icon-mysql'],
+            ],
+            'hobbies' => ['Digital Art', 'Animation', 'Game Design'],
         ],
         'alden' => [
-            'headline' => 'ALDEN EUAN RAINE B. CRUZ',
+            'headline' => ' ALDEN!',
             'title' => 'BSIT STUDENT',
             'bio' => 'I am Alden Euan Raine B. Cruz, a student at Mabalacat City College taking the BSIT program. I am passionate about technology and interested in improving my skills in programming and web development.',
             'email' => 'alden@mcc.edu.ph',
-            'phone' => '+63 9839492243',
+            'phone' => '+63 9581037264',
             'school' => 'Mabalacat City College',
+            'images' => [
+                'images/members/Alden Euan Raine B. Cruz/4ed4664c-7acd-4283-a69d-bbe571ffb078.jfif',
+                'images/members/Alden Euan Raine B. Cruz/9aa5e03c-9453-40e8-b5b9-b669635068b1.jfif',
+            ],
             'skills' => [
                 ['label' => 'Java', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg', 'class' => 'icon-java'],
                 ['label' => 'HTML 5', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', 'class' => 'icon-html'],
@@ -398,74 +595,101 @@
             'hobbies' => ['Gaming'],
         ],
         'febbie' => [
-            'headline' => 'FEBBIE ANN C. ESCOTO',
+            'headline' => ' FEBBIE!',
             'title' => 'BSIT STUDENT',
-            'bio' => 'I am Febbie Ann C. Escoto, studying BSIT at Mabalacat City College. I enjoy web development, improving user interfaces, and learning more about front-end and design systems.',
+            'bio' => 'I am a BSIT student passionate about technology and creativity. I enjoy designing user-friendly interfaces, creating digital artwork, and developing my programming skills in Python. Outside academics, I spend my time gaming, cycling, and reading fictional stories. I am committed to continuous learning and growth in both technology and design.',
             'email' => 'febbie@mcc.edu.ph',
-            'phone' => '+63 9XXXXXXXXX',
+            'phone' => '+63 9274610385',
             'school' => 'Mabalacat City College',
-            'skills' => [
-                ['label' => 'HTML 5', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', 'class' => 'icon-html'],
-                ['label' => 'CSS', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', 'class' => 'icon-css'],
-                ['label' => 'Python', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', 'class' => 'icon-python'],
+            'images' => [
+                'images/members/Febbie Ann C. Escoto/364fa876-5bf8-4b44-85b4-f402ec65f4a4.jfif',
+                'images/members/Febbie Ann C. Escoto/f5b2ac82-83e9-44b3-8a41-80b2f961468b.jfif',
             ],
-            'hobbies' => ['Reading', 'Design'],
+            'skills' => [
+                ['label' => 'UI/UX Design', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg', 'class' => 'icon-figma'],
+                ['label' => 'Web Design', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', 'class' => 'icon-html'],
+                ['label' => 'Python', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', 'class' => 'icon-python'],
+                ['label' => 'CSS', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', 'class' => 'icon-css'],
+            ],
+            'hobbies' => ['Gaming', 'Designing', 'Cycling', 'Reading'],
         ],
         'harry' => [
-            'headline' => 'ABDUL-HARRY H. MOHAMMAD',
+            'headline' => ' HARRY!',
             'title' => 'BSIT STUDENT',
-            'bio' => 'I am Abdul-Harry H. Mohammad, a BSIT student at Mabalacat City College. I am interested in software engineering, system design, and building practical tools that help people.',
+            'bio' => "I'm Mohammad, Abdul-Harry, student of Mabalacat City College taking the course of BSIT.",
             'email' => 'harry@mcc.edu.ph',
-            'phone' => '+63 9XXXXXXXXX',
+            'phone' => '+63 9418652073',
             'school' => 'Mabalacat City College',
-            'skills' => [
-                ['label' => 'C++', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg', 'class' => 'icon-cpp'],
-                ['label' => 'Python', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', 'class' => 'icon-python'],
-                ['label' => 'PHP', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg', 'class' => 'icon-php'],
+            'images' => [
+                'images/members/Abdul-Harry H. Mohammad/7955a6f2-40c0-4629-b4fe-0b3c33eeec90.jfif',
+                'images/members/Abdul-Harry H. Mohammad/b891b5db-6333-4611-a752-70717b8df088.jfif',
             ],
-            'hobbies' => ['Coding Challenges'],
+            'skills' => [
+                ['label' => 'HTML 5', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', 'class' => 'icon-html'],
+                ['label' => 'CSS', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', 'class' => 'icon-css'],
+                ['label' => 'Python', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', 'class' => 'icon-python'],
+            ],
+            'hobbies' => ['Online Games', 'Movies'],
         ],
         'justin' => [
-            'headline' => 'JUSTIN M. QUIAMBAO',
+            'headline' => ' JUSTIN!',
             'title' => 'BSIT STUDENT',
-            'bio' => 'I am Justin M. Quiambao, a BSIT student at Mabalacat City College. I like combining logic and visual design when I build websites and apps.',
+            'bio' => "I'm Justin, Student at Mabalacat City College Taking the course of BSIT.",
             'email' => 'justin@mcc.edu.ph',
-            'phone' => '+63 9XXXXXXXXX',
+            'phone' => '+63 9053917482',
             'school' => 'Mabalacat City College',
-            'skills' => [
-                ['label' => 'JavaScript', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', 'class' => 'icon-js'],
-                ['label' => 'HTML 5', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', 'class' => 'icon-html'],
-                ['label' => 'CSS', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', 'class' => 'icon-css'],
+            'images' => [
+                'images/members/Justin M. Quiambao/j.jpg',
+                'images/members/Justin M. Quiambao/s.jpg',
             ],
-            'hobbies' => ['UI Design'],
-        ],
-        'andres' => [
-            'headline' => 'ANDRES SEBASTIAN E. SORIANO',
-            'title' => 'BSIT STUDENT',
-            'bio' => 'I am Andres Sebastian E. Soriano, a BSIT student at Mabalacat City College. I enjoy learning back-end development and how data moves through an application.',
-            'email' => 'andres@mcc.edu.ph',
-            'phone' => '+63 9XXXXXXXXX',
-            'school' => 'Mabalacat City College',
-            'skills' => [
-                ['label' => 'HTML 5', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', 'class' => 'icon-html'],
-                ['label' => 'CSS', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', 'class' => 'icon-css'],
-                ['label' => 'JavaScript', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', 'class' => 'icon-js'],
-            ],
-            'hobbies' => ['Web Apps'],
-        ],
-        'marian' => [
-            'headline' => 'MARIAN SOFIE M. SUBA',
-            'title' => 'BSIT STUDENT',
-            'bio' => 'I am Marian Sofie M. Suba, a BSIT student at Mabalacat City College. I love designing user-friendly experiences and learning new front-end technologies.',
-            'email' => 'marian@mcc.edu.ph',
-            'phone' => '+63 9XXXXXXXXX',
-            'school' => 'Mabalacat City College',
             'skills' => [
                 ['label' => 'Java', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg', 'class' => 'icon-java'],
+                ['label' => 'HTML 5', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', 'class' => 'icon-html'],
+                ['label' => 'CSS', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', 'class' => 'icon-css'],
+                ['label' => 'PHP', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg', 'class' => 'icon-php'],
+            ],
+            'hobbies' => ['Gym', 'Mobile Games'],
+        ],
+        'andres' => [
+            'headline' => ' ANDRES!',
+            'title' => 'BSIT STUDENT',
+            'bio' => "I'm Andres Sebastian E. Soriano, Student of Mabalacat City College taking the course of Bachelor of Science in Information Technology.",
+            'email' => 'andres@mcc.edu.ph',
+            'phone' => '+63 9687341025',
+            'school' => 'Mabalacat City College',
+            'images' => [
+                'images/members/Andres Sebastian E. Soriano/45b1cc8b-0f89-4f68-9a4d-db6fb9ee179c.jfif',
+                'images/members/Andres Sebastian E. Soriano/att.d5MEkblELHnWKxF6M_hfpLbi7kzJH-xKY0h6W4K-skE.jpg',
+            ],
+            'skills' => [
+                ['label' => 'Java', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg', 'class' => 'icon-java'],
+                ['label' => 'HTML 5', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', 'class' => 'icon-html'],
+                ['label' => 'CSS', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', 'class' => 'icon-css'],
+                ['label' => 'PHP', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg', 'class' => 'icon-php'],
+                ['label' => 'Python', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', 'class' => 'icon-python'],
+            ],
+            'hobbies' => ['K-Drama', 'Basketball'],
+        ],
+        'marian' => [
+            'headline' => ' MARIAN!',
+            'title' => 'BSIT STUDENT',
+            'bio' => 'I am Marian Sofie M. Suba, I am currently 19 years old and a student in Mabalacat City College taking the course of Science in Information Technology.',
+            'email' => 'marian@mcc.edu.ph',
+            'phone' => '+63 9920461837',
+            'school' => 'Mabalacat City College',
+            'images' => [
+                'images/members/Marian Sofie M. Suba/image_1.png',
+                'images/members/Marian Sofie M. Suba/image_2.png',
+            ],
+            'skills' => [
+                ['label' => 'Java', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg', 'class' => 'icon-java'],
+                ['label' => 'Python', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', 'class' => 'icon-python'],
+                ['label' => 'HTML 5', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', 'class' => 'icon-html'],
+                ['label' => 'CSS', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg', 'class' => 'icon-css'],
                 ['label' => 'PHP', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg', 'class' => 'icon-php'],
                 ['label' => 'MySQL', 'icon' => 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg', 'class' => 'icon-mysql'],
             ],
-            'hobbies' => ['Photography'],
+            'hobbies' => ['Digital Art', 'Animation', 'Game Design'],
         ],
     ];
   @endphp
@@ -486,11 +710,15 @@
             <span>{{ $member['school'] }}</span>
           </div>
         </div>
-        <div class="profile-img-box"></div>
+        <div class="profile-img-box">
+          <img src="{{ asset($member['images'][0]) }}" alt="{{ $member['headline'] }}" />
+        </div>
       </section>
 
       <section class="lower">
-        <div class="second-img-box"></div>
+        <div class="second-img-box">
+          <img src="{{ asset($member['images'][1] ?? $member['images'][0]) }}" alt="{{ $member['headline'] }}" />
+        </div>
         <div class="skills-hobbies">
           <h3 class="section-title">SKILLS</h3>
           <div class="section-underline"></div>
@@ -525,6 +753,46 @@
       <hr class="member-divider">
     @endif
   @endforeach
+
+  <!-- LOGIN MODAL -->
+  <div class="modal-overlay" id="loginModal" onclick="handleOverlayClick(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      <h2>Log in</h2>
+      <form method="POST" action="{{ route('login') }}">
+        @csrf
+        <div class="form-group">
+          <label for="email">Email:</label>
+          <input type="email" id="email" name="email" placeholder="example@mcc.edu.ph" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+        <button type="submit" class="btn-submit">Log in</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('loginModal').classList.add('active');
+    }
+    function closeModal() {
+      document.getElementById('loginModal').classList.remove('active');
+    }
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('loginModal')) closeModal();
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+
+  <footer>
+    <p>© 2026 Group 1 Portfolio. All Rights Reserved.</p>
+    <p>Built by Information Technology students of Mabalacat City College. This website showcases our skills, projects, and passion for web development and technology.</p>
+  </footer>
 
 </body>
 </html>
