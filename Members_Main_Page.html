@@ -9,6 +9,239 @@
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Poppins:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="Members_Main_Page_Design.css">
 </head>
+
+<style>
+
+    * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #00192b;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+}
+
+
+
+
+
+.navbar {
+  width: 100%;
+  height: 75px;
+  background: #031827;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 70px;
+}
+
+.logo {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: white;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  position: relative;
+  cursor: pointer;
+}
+
+
+
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+
+
+
+
+.nav-links a:hover::after {
+  background: #00e0c6;
+}
+
+.logout-btn {
+  padding: 8px 18px;
+  border: none;
+  border-radius: 5px;
+  background: #00e0c6;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+
+
+
+.members-section {
+  width: 100%;
+  min-height: 100vh;
+  padding: 60px 70px;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 50px;
+  cursor: pointer;
+}
+
+.title h1 {
+  display: inline-block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 45px;
+  position: relative;
+}
+
+
+
+
+.title h1::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  width: 100%;
+  height: 4px;
+  background: transparent;
+  transition: background 0.15s ease;
+}
+
+
+
+
+.title:hover h1::after {
+  background: #00e0c6;
+}
+
+
+
+
+.members-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  justify-items: center;
+}
+
+
+
+
+.member-card {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 3 / 4; 
+  position: relative;
+  overflow: hidden;
+  background: #ddd;
+  cursor: pointer;
+}
+
+
+
+
+.member-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.5s;
+}
+
+
+
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 224, 198, 0.95),
+    rgba(0, 224, 198, 0.3),
+    transparent
+  );
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  opacity: 0;
+  transition: 0.4s ease;
+}
+
+
+
+
+.overlay h2 {
+  font-size: 24px;
+  font-weight: 700;
+  transform: translateY(20px);
+  transition: 0.4s ease;
+}
+
+
+
+
+.member-card:hover .overlay {
+  opacity: 1;
+}
+
+.member-card:hover .overlay h2 {
+  transform: translateY(0);
+}
+
+.member-card:hover img {
+  transform: scale(1.05);
+}
+
+
+
+
+@media(max-width: 950px){
+  .members-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 650px){
+  .navbar {
+    flex-direction: column;
+    height: auto;
+    padding: 20px;
+    gap: 15px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .members-container {
+    grid-template-columns: 1fr; /* Single list display on smartphones */
+  }
+}
+</style>
 <body>
 
     <header class="navbar">
@@ -18,9 +251,12 @@
             <li><a href="#">About</a></li>
             <li><a href="#">Projects</a></li>
             <li><a href="#">Contact</a></li>
-            <li><button class="login-btn">Login</button></li>
+            <li><button class="logout-btn">
+                 <a href="login.html">login</a></button></li>
         </ul>
     </header>
+
+
 
     <main class="members-section">
         <div class="title">
